@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oblak — ochrana súkromia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#F7FAFD; --card:#FFFFFF; --ink:#16233C; --sub:#5C6B80;
+    --line:#E1E8F0; --accent:#2B6CB8; --accent-soft:#E8F1FB;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --paper:#0F1722; --card:#16202E; --ink:#ECF2F8; --sub:#9FB0C2;
+      --line:#243447; --accent:#6FA8E8; --accent-soft:#1B2C42;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0F1722; --card:#16202E; --ink:#ECF2F8; --sub:#9FB0C2;
+    --line:#243447; --accent:#6FA8E8; --accent-soft:#1B2C42;
+    color-scheme:dark;
+  }
+  body{
+    background:var(--paper); color:var(--ink);
+    font:16px/1.65 -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+    padding-inline:16px;
+  }
+  .wrap{max-width:680px; margin:0 auto; padding-block:40px 64px;}
+  header.top{display:flex; align-items:center; gap:14px; margin-bottom:8px;}
+  .mark{flex:none; width:52px; height:52px; border-radius:14px;
+    background:linear-gradient(160deg,#3D87DD,#164A94);
+    display:grid; place-items:center;}
+  h1,h2{font-family:"Sora", -apple-system, sans-serif; text-wrap:balance;}
+  h1{font-size:26px; font-weight:700; margin:0; line-height:1.2;}
+  .eyebrow{font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--sub); margin:0 0 2px;}
+  .meta{font-size:13.5px; color:var(--sub); margin:6px 0 28px;}
+  h2{font-size:19px; font-weight:600; margin:36px 0 10px;}
+  p{margin:10px 0; max-width:62ch;}
+  ul{margin:10px 0; padding-left:22px; max-width:62ch;}
+  li{margin:6px 0;}
+  .lede{font-size:17px; border-left:3px solid var(--accent);
+    background:var(--accent-soft); border-radius:0 12px 12px 0;
+    padding:14px 18px; margin:0 0 8px;}
+  .contact{background:var(--card); border:1px solid var(--line);
+    border-radius:14px; padding:16px 18px; margin-top:14px;}
+  .contact b{font-family:"Sora",sans-serif; font-weight:600;}
+  code{background:var(--accent-soft); border-radius:6px; padding:1px 6px;
+    font-size:.9em;}
+  hr{border:none; border-top:1px solid var(--line); margin:40px 0;}
+  .en{color:var(--sub);}
+  .en h2{color:var(--ink);}
+  a{color:var(--accent);}
+  footer{margin-top:44px; font-size:12.5px; color:var(--sub);}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+        <circle cx="30" cy="17" r="7" fill="#FFD75E"/>
+        <g stroke="#FFD75E" stroke-width="2.4" stroke-linecap="round">
+          <path d="M30 5.5v3.2M40 10l-2.3 2.3M43.5 20h-3.2"/>
+        </g>
+        <path d="M10.5 33a7.5 7.5 0 0 1 14.2-3.2 6 6 0 1 1 2.6 11.4H15.5A6.4 6.4 0 0 1 10.5 33z" fill="#FCFCFB"/>
+      </svg>
+    </div>
+    <div>
+      <p class="eyebrow">Oblak · počasie pre Slovensko</p>
+      <h1>Zásady ochrany súkromia</h1>
+    </div>
+  </header>
+  <p class="meta">Platné od 28. septembra 2026 · vzťahujú sa na aplikáciu Oblak pre Android (balík <code>sk.oblak.app</code>)</p>
+
+  <p class="lede">Oblak nezbiera, neukladá ani nikomu neposiela žiadne osobné údaje.
+  Aplikácia nemá používateľské účty, neobsahuje analytiku, sledovacie nástroje ani reklamné SDK
+  a jej autor neprevádzkuje žiadny server, na ktorom by sa dáta o vás mohli hromadiť.</p>
+
+  <h2>Poloha</h2>
+  <p>Ak aplikácii udelíte povolenie na polohu, súradnice sa spracujú priamo vo vašom
+  zariadení — určí sa z nich najbližšia obec, pre ktorú sa zobrazí predpoveď. Poloha sa
+  používa iba vtedy, keď je aplikácia otvorená.</p>
+  <ul>
+    <li>Poloha sa <b>nikde neukladá mimo vášho zariadenia</b> a nespája sa so žiadnym identifikátorom osoby.</li>
+    <li>Súradnice zvolenej obce sa odosielajú výlučne ako parameter požiadavky na predpoveď
+    meteorologickým službám uvedeným nižšie — bez mena, e-mailu či iného údaja o vás.</li>
+    <li>Povolenie môžete odmietnuť alebo kedykoľvek odobrať; aplikácia potom funguje
+    s ručne vybranou obcou.</li>
+  </ul>
+
+  <h2>Odkiaľ aplikácia berie dáta</h2>
+  <p>Aplikácia sťahuje meteorologické dáta z týchto verejných služieb. Požiadavky obsahujú
+  len súradnice a technické náležitosti bežnej internetovej komunikácie (napr. IP adresu,
+  ktorú vidí každý server na internete); neposielajú sa žiadne osobné údaje.</p>
+  <ul>
+    <li><b>Open-Meteo</b> (open-meteo.com) — predpovede modelov, vyhľadávanie obcí, kvalita ovzdušia.</li>
+    <li><b>SHMÚ</b> (opendata.shmu.sk) — zrážkový radar, meteorologické výstrahy a merania staníc;
+    otvorené dáta pod licenciou CC BY 4.0. Zoznam meteostaníc je použitý so súhlasom SHMÚ.</li>
+  </ul>
+  <p>Satelitný podklad mapy (Landsat, NASA/USGS) je súčasťou aplikácie a nesťahuje sa.</p>
+
+  <h2>Čo sa ukladá vo vašom zariadení</h2>
+  <p>Iba nastavenia aplikácie: naposledy zobrazená a obľúbené obce, stiahnuté predpovede
+  do vyrovnávacej pamäte a značky už zobrazených výstrah. Všetko sa dá zmazať v nastaveniach
+  systému (Vymazať údaje aplikácie) alebo odinštalovaním.</p>
+
+  <h2>Upozornenia</h2>
+  <p>Upozornenia na výstrahy SHMÚ sa vytvárajú priamo v zariadení z verejných dát —
+  neexistuje žiadna registrácia zariadenia na serveri.</p>
+
+  <h2>Povolenia aplikácie</h2>
+  <ul>
+    <li><b>Poloha</b> (voliteľné) — predpoveď pre miesto, kde ste.</li>
+    <li><b>Upozornenia</b> (voliteľné) — výstrahy SHMÚ pre váš okres.</li>
+    <li><b>Internet</b> — sťahovanie predpovedí a radarových snímok.</li>
+  </ul>
+
+  <h2>Deti</h2>
+  <p>Aplikácia nie je určená deťom mladším ako 13 rokov a — tak ako od nikoho iného —
+  ani od nich nezbiera žiadne údaje.</p>
+
+  <h2>Zmeny týchto zásad</h2>
+  <p>Ak sa spôsob práce s dátami v budúcnosti zmení (napríklad pridaním reklám),
+  tieto zásady budú aktualizované ešte pred vydaním takej verzie a zmena bude
+  uvedená v popise aktualizácie.</p>
+
+  <h2>Kontakt</h2>
+  <div class="contact">
+    <b>Anton Papfy</b> — vývojár aplikácie Oblak<br>
+    E-mail: <span style="user-select:all">snoweds@gmail.com</span>
+  </div>
+
+  <hr>
+
+  <div class="en">
+    <h2>Privacy policy (English summary)</h2>
+    <p>Oblak is a weather app for Slovakia. It collects no personal data: there are no
+    accounts, no analytics, no tracking, no advertising SDKs, and the developer operates
+    no server. With your permission, your location is processed on the device to pick the
+    nearest municipality; only its coordinates are sent — with no personal identifiers —
+    to public weather services (Open-Meteo; SHMÚ open data, CC BY 4.0) to fetch the
+    forecast. The station list is used with SHMÚ's consent. App settings (chosen and
+    favourite places, cached forecasts) are stored only on your device and are removed by
+    clearing the app's data or uninstalling. Notifications about official SHMÚ weather
+    warnings are generated locally on the device. The app is not directed at children
+    under 13. Contact: snoweds@gmail.com.</p>
+  </div>
+
+  <footer>Oblak · zásady ochrany súkromia · verzia z 28. 9. 2026</footer>
+</div>
+
+</html>
