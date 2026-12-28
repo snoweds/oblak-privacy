@@ -111,6 +111,7 @@
     LHMT (Litva), Veðurstofa Íslands (Island), MET Norway (Nórsko) a NOAA (USA).
     DMI, SMHI a MET Norway dostanú polohu zaokrúhlenú asi na kilometer, MET Norway aj nadmorskú výšku.
     Ostatné vidia bod alebo štvorec siete, stanicu či obec, na ktorú sa aplikácia pýta.</li>
+    <li><b>Francúzske modely ARPEGE a AROME France, český ALADIN/CZ, maďarský AROME/HU, britský UKV a švajčiarska predpoveď Lokalprognose cez server autora</b> (springray.sk), od verzie 0.23.0: server vidí štvorec, v ktorom je miesto — pri ARPEGE so stranou 1° (asi 75 × 110 km), pri ostatných štvrť stupňa (asi 18 × 28 km). Météo-France, ČHMÚ, HungaroMet, Met Office ani MeteoSwiss sa o vás nedozvedia nič.</li>
     <li><b>Merania staníc.</b> Na Slovensku od SHMÚ, inde od DWD. Zo stiahnutého súboru sa dá odvodiť, o ktorú stanicu ide.</li>
     <li><b>Merania staníc cez server autora</b> (springray.sk): server vidí štvorec so stranou 1° (asi 75 × 110 km), v ktorom je miesto, a štvorec stanice.</li>
     <li><b>Peľ</b> zo servera autora (springray.sk), pri výpadku z GitHubu: server vidí oblasť so stranou 4° (asi 300 × 450 km).</li>
@@ -173,8 +174,11 @@
     <p><b>Only after you agree in the app:</b> forecasts straight from national services: SHMÚ, DWD, DMI, ItaliaMeteo,
     RMI, SMHI, AEMET, DHMZ, LVĢMC (via data.gov.lv), LHMT, Veðurstofa Íslands, MET Norway and NOAA. DMI, SMHI and
     MET Norway receive the position rounded to about a kilometre, MET Norway also its altitude; the others see the
-    grid point, grid square, station or town requested. Station measurements from SHMÚ or DWD, or through the
-    developer's server springray.sk (sees 1° squares, about 75 × 110 km). Pollen from springray.sk or, as a backup,
+    grid point, grid square, station or town requested. From version 0.23.0 the French ARPEGE and AROME France models,
+    the Czech ALADIN/CZ, the Hungarian AROME/HU, the British UKV and the Swiss forecast Lokalprognose through the
+    developer's server springray.sk (sees a square: 1° for ARPEGE, about 75 × 110 km, a quarter of a degree for the
+    others, about 18 × 28 km; Météo-France, ČHMÚ, HungaroMet, the Met Office and MeteoSwiss learn nothing about you).
+    Station measurements from SHMÚ or DWD, or through the same server (sees 1° squares). Pollen from springray.sk or, as a backup,
     GitHub (sees a 4° area, about 300 × 450 km).</p>
     <p><b>The developer's server</b> holds only finished weather files. It does not record phone addresses with them;
     it only counts pollen downloads. The connection passes through Cloudflare, which processes the IP address.</p>
