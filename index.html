@@ -55,6 +55,8 @@
   a{color:var(--accent);}
   footer{margin-top:44px; font-size:12.5px; color:var(--sub);}
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <header class="top">
@@ -72,83 +74,119 @@
       <h1>Zásady ochrany súkromia</h1>
     </div>
   </header>
-  <p class="meta">Platné od 28. septembra 2026 · vzťahujú sa na aplikáciu Oblak pre Android (balík <code>sk.oblak.app</code>)</p>
+  <p class="meta">Platné od 28. 12. 2026 · vzťahujú sa na aplikáciu Oblak pre Android (balík <code>sk.oblak.app</code>)</p>
 
-  <p class="lede">Oblak nezbiera, neukladá ani nikomu neposiela žiadne osobné údaje.
-  Aplikácia nemá používateľské účty, neobsahuje analytiku, sledovacie nástroje ani reklamné SDK
-  a jej autor neprevádzkuje žiadny server, na ktorom by sa dáta o vás mohli hromadiť.</p>
+  <p class="lede">Oblak nemá používateľské účty, analytiku, sledovacie nástroje ani reklamy.
+  Aby ukázal počasie, telefón sa pýta meteorologických služieb. Tie pri tom vidia IP adresu
+  telefónu a približné miesto, na ktoré sa pýtate. Meno, e-mail ani identifikátor zariadenia
+  im aplikácia neposiela.</p>
 
   <h2>Poloha</h2>
-  <p>Ak aplikácii udelíte povolenie na polohu, súradnice sa spracujú priamo vo vašom
-  zariadení — určí sa z nich najbližšia obec, pre ktorú sa zobrazí predpoveď. Poloha sa
-  používa iba vtedy, keď je aplikácia otvorená.</p>
+  <p>Aplikácia žiada len o <b>približnú</b> polohu a číta ju iba vtedy, keď ju máte otvorenú.
+  Povolenie môžete odmietnuť alebo kedykoľvek odobrať a miesto si vybrať ručne.</p>
   <ul>
-    <li>Poloha sa <b>nikde neukladá mimo vášho zariadenia</b> a nespája sa so žiadnym identifikátorom osoby.</li>
-    <li>Súradnice zvolenej obce sa odosielajú výlučne ako parameter požiadavky na predpoveď
-    meteorologickým službám uvedeným nižšie — bez mena, e-mailu či iného údaja o vás.</li>
-    <li>Povolenie môžete odmietnuť alebo kedykoľvek odobrať; aplikácia potom funguje
-    s ručne vybranou obcou.</li>
+    <li><b>Na Slovensku</b> sa z polohy priamo v telefóne určí najbližšia obec a ďalej sa pracuje už len s ňou.</li>
+    <li><b>V zahraničí</b> sa použije približná poloha, ktorú dal Android. Názov miesta k nej zisťuje
+    systémová služba Androidu, v bežných telefónoch služba spoločnosti Google.</li>
+  </ul>
+  <p>Zvolené miesto ostáva uložené v telefóne, aby sa predpoveď mohla obnovovať aj na pozadí.</p>
+
+  <h2>Koho sa aplikácia pýta hneď po inštalácii</h2>
+  <p>Každý server na internete vidí IP adresu telefónu. Okrem nej sa tieto služby dozvedia:</p>
+  <ul>
+    <li><b>Open-Meteo</b> (open-meteo.com): súradnice miesta pre predpoveď a kvalitu ovzdušia. Pri hľadaní aj napísaný text, ale len keď také miesto nie je v zozname v aplikácii.</li>
+    <li><b>SHMÚ</b> (opendata.shmu.sk): pre miesta na Slovensku radar a výstrahy. Súradnice sa neposielajú.</li>
+    <li><b>EUMETNET OPERA</b> (úložisko EUMETSAT): pre miesta mimo Slovenska výrez radarovej mapy okolo miesta.</li>
+    <li><b>Deutscher Wetterdienst</b> (Nemecko) a <b>MeteoAlarm</b> (ostatné krajiny): výstrahy pre krajinu, v ktorej je miesto.</li>
+    <li><b>Google Play</b>: či je v obchode novšia verzia, a okno na hodnotenie aplikácie.</li>
   </ul>
 
-  <h2>Odkiaľ aplikácia berie dáta</h2>
-  <p>Aplikácia sťahuje meteorologické dáta z týchto verejných služieb. Požiadavky obsahujú
-  len súradnice a technické náležitosti bežnej internetovej komunikácie (napr. IP adresu,
-  ktorú vidí každý server na internete); neposielajú sa žiadne osobné údaje.</p>
+  <h2>Koho sa pýta až po vašom súhlase</h2>
+  <p>Tieto funkcie sú po inštalácii vypnuté. Pred zapnutím aplikácia ukáže, čo a odkiaľ
+  bude sťahovať; vypnúť ich môžete kedykoľvek.</p>
   <ul>
-    <li><b>Open-Meteo</b> (open-meteo.com) — predpovede modelov, vyhľadávanie obcí, kvalita ovzdušia.</li>
-    <li><b>SHMÚ</b> (opendata.shmu.sk) — zrážkový radar, meteorologické výstrahy a merania staníc;
-    otvorené dáta pod licenciou CC BY 4.0. Zoznam meteostaníc je použitý so súhlasom SHMÚ.</li>
+    <li><b>Predpoveď priamo od štátnych služieb.</b> Každá služba sa pýta len tam, kam jej predpoveď siaha:
+    SHMÚ (Slovensko), DWD (Nemecko), DMI (Dánsko), ItaliaMeteo (Taliansko), RMI (Belgicko),
+    SMHI (Švédsko), AEMET (Španielsko), DHMZ (Chorvátsko), LVĢMC cez portál data.gov.lv (Lotyšsko),
+    LHMT (Litva), Veðurstofa Íslands (Island), MET Norway (Nórsko) a NOAA (USA).
+    DMI, SMHI a MET Norway dostanú polohu zaokrúhlenú asi na kilometer, MET Norway aj nadmorskú výšku.
+    Ostatné vidia bod alebo štvorec siete, stanicu či obec, na ktorú sa aplikácia pýta.</li>
+    <li><b>Merania staníc.</b> Na Slovensku od SHMÚ, inde od DWD. Zo stiahnutého súboru sa dá odvodiť, o ktorú stanicu ide.</li>
+    <li><b>Merania staníc cez server autora</b> (springray.sk): server vidí štvorec so stranou 1° (asi 75 × 110 km), v ktorom je miesto, a štvorec stanice.</li>
+    <li><b>Peľ</b> zo servera autora (springray.sk), pri výpadku z GitHubu: server vidí oblasť so stranou 4° (asi 300 × 450 km).</li>
   </ul>
-  <p>Satelitný podklad mapy (Landsat, NASA/USGS) je súčasťou aplikácie a nesťahuje sa.</p>
 
-  <h2>Čo sa ukladá vo vašom zariadení</h2>
-  <p>Iba nastavenia aplikácie: naposledy zobrazená a obľúbené obce, stiahnuté predpovede
-  do vyrovnávacej pamäte a značky už zobrazených výstrah. Všetko sa dá zmazať v nastaveniach
-  systému (Vymazať údaje aplikácie) alebo odinštalovaním.</p>
+  <h2>Server autora</h2>
+  <p>Na springray.sk sú len hotové súbory s počasím. Adresy telefónov si server pri nich
+  nezapisuje, iba spočíta, koľkokrát sa stiahol peľový súbor. Spojenie prechádza cez službu
+  Cloudflare, ktorá pri tom spracúva IP adresu.</p>
 
-  <h2>Upozornenia</h2>
-  <p>Upozornenia na výstrahy SHMÚ sa vytvárajú priamo v zariadení z verejných dát —
-  neexistuje žiadna registrácia zariadenia na serveri.</p>
+  <h2>Čo si služby nechávajú</h2>
+  <p>Meteorologické služby si vedú bežné záznamy o dopytoch (IP adresa, čas, čo sa sťahovalo)
+  podľa vlastných pravidiel; dánska DMI ich uchováva až 5 rokov. Autor aplikácie k nim nemá prístup.</p>
+  <p>NOAA, Google, Cloudflare a GitHub sú americké organizácie, údaje teda môžu spracúvať aj mimo
+  Európskej únie. MET Norway a Veðurstofa Íslands sú v Európskom hospodárskom priestore, kde platia
+  rovnaké pravidlá ochrany údajov ako v únii.</p>
 
-  <h2>Povolenia aplikácie</h2>
+  <h2>Čo sa ukladá v telefóne</h2>
+  <p>Nastavenia, zobrazené a obľúbené miesta, stiahnuté predpovede a merania, vysvedčenie modelov
+  a značky už zobrazených výstrah. Všetko zmažete v nastaveniach systému (Vymazať údaje aplikácie)
+  alebo odinštalovaním. Ak máte v Androide zapnuté zálohovanie, systém uloží údaje aplikácie
+  aj do vášho účtu Google.</p>
+
+  <h2>Povolenia</h2>
   <ul>
-    <li><b>Poloha</b> (voliteľné) — predpoveď pre miesto, kde ste.</li>
-    <li><b>Upozornenia</b> (voliteľné) — výstrahy SHMÚ pre váš okres.</li>
-    <li><b>Internet</b> — sťahovanie predpovedí a radarových snímok.</li>
+    <li><b>Približná poloha</b> (voliteľné): počasie pre miesto, kde ste.</li>
+    <li><b>Upozornenia</b> (voliteľné): výstrahy a zmeny počasia. Vytvárajú sa v telefóne, ten sa nikde neregistruje.</li>
+    <li><b>Internet</b>: sťahovanie predpovedí, radaru a výstrah.</li>
   </ul>
 
   <h2>Deti</h2>
-  <p>Aplikácia nie je určená deťom mladším ako 13 rokov a — tak ako od nikoho iného —
-  ani od nich nezbiera žiadne údaje.</p>
+  <p>Aplikácia nie je určená deťom mladším ako 13 rokov.</p>
 
   <h2>Zmeny týchto zásad</h2>
-  <p>Ak sa spôsob práce s dátami v budúcnosti zmení (napríklad pridaním reklám),
-  tieto zásady budú aktualizované ešte pred vydaním takej verzie a zmena bude
-  uvedená v popise aktualizácie.</p>
+  <p>Keď sa zmení, koho sa aplikácia pýta alebo čo posiela, zásady sa upravia ešte pred vydaním
+  takej verzie.</p>
 
-  <h2>Kontakt</h2>
+<h2>Kontakt</h2>
   <div class="contact">
-    <b>Anton Papfy</b> — vývojár aplikácie Oblak<br>
-    E-mail: <span style="user-select:all">snoweds@gmail.com</span>
+    <b>Springray s.r.o.</b> — vývojár aplikácie Oblak<br>
+    E-mail: <span style="user-select:all">info@springray.sk</span>
   </div>
 
-  <hr>
+    <hr>
 
-  <div class="en">
-    <h2>Privacy policy (English summary)</h2>
-    <p>Oblak is a weather app for Slovakia. It collects no personal data: there are no
-    accounts, no analytics, no tracking, no advertising SDKs, and the developer operates
-    no server. With your permission, your location is processed on the device to pick the
-    nearest municipality; only its coordinates are sent — with no personal identifiers —
-    to public weather services (Open-Meteo; SHMÚ open data, CC BY 4.0) to fetch the
-    forecast. The station list is used with SHMÚ's consent. App settings (chosen and
-    favourite places, cached forecasts) are stored only on your device and are removed by
-    clearing the app's data or uninstalling. Notifications about official SHMÚ weather
-    warnings are generated locally on the device. The app is not directed at children
-    under 13. Contact: snoweds@gmail.com.</p>
+  <div class="en" lang="en">
+    <h2>Privacy policy (English)</h2>
+    <p>Oblak has no user accounts, analytics, trackers or ads. To show the weather, your phone asks weather
+    services directly. They see the phone's IP address and the approximate place you ask about. The app does
+    not send them your name, e-mail or a device identifier.</p>
+    <p><b>Location.</b> The app asks only for approximate location and reads it only while it is open. In Slovakia
+    the nearest town is found on the phone. Abroad, the approximate position from Android is used and its name
+    is looked up by the Android system service, on most phones provided by Google. You can refuse the permission
+    and choose a place by hand.</p>
+    <p><b>Contacted from the start:</b> Open-Meteo (coordinates of the place; the text you search for, only if the place
+    is not in the app's own list); SHMÚ (radar and
+    warnings for places in Slovakia); EUMETNET OPERA (radar elsewhere, the part of the map around the place);
+    Deutscher Wetterdienst and MeteoAlarm (warnings for the country of the place); Google Play (whether a newer
+    version is available, the rating window).</p>
+    <p><b>Only after you agree in the app:</b> forecasts straight from national services: SHMÚ, DWD, DMI, ItaliaMeteo,
+    RMI, SMHI, AEMET, DHMZ, LVĢMC (via data.gov.lv), LHMT, Veðurstofa Íslands, MET Norway and NOAA. DMI, SMHI and
+    MET Norway receive the position rounded to about a kilometre, MET Norway also its altitude; the others see the
+    grid point, grid square, station or town requested. Station measurements from SHMÚ or DWD, or through the
+    developer's server springray.sk (sees 1° squares, about 75 × 110 km). Pollen from springray.sk or, as a backup,
+    GitHub (sees a 4° area, about 300 × 450 km).</p>
+    <p><b>The developer's server</b> holds only finished weather files. It does not record phone addresses with them;
+    it only counts pollen downloads. The connection passes through Cloudflare, which processes the IP address.</p>
+    <p><b>Retention.</b> Weather services keep ordinary request logs under their own rules, DMI for up to 5 years.
+    The developer has no access to them. NOAA, Google, Cloudflare and GitHub are US organisations, so data may be
+    processed outside the European Union.</p>
+    <p><b>On the phone</b> the app stores its settings, places, downloaded weather and warnings already shown. Clearing
+    the app's data or uninstalling removes them. If Android backup is on, the system also saves app data to your
+    Google account. The app is not directed at children under 13.</p>
   </div>
 
-  <footer>Oblak · zásady ochrany súkromia · verzia z 28. 9. 2026</footer>
+  <footer>Oblak · zásady ochrany súkromia · platné od 28. 12. 2026</footer>
 </div>
-
+</body>
 </html>
