@@ -1,1 +1,1 @@
-Zásady ochrany súkromia aplikácie Oblak (Google Play). Zdroj: docs/privacy.html v repozitári aplikácie.
+Zásady ochrany súkromia aplikácie Oblak / Cloudvale (Google Play). Zdroj: docs/privacy.html v repozitári aplikácie.
